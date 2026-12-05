@@ -19,6 +19,34 @@ function printTeacher(firstName: string, lastName: string): string {
   return `${firstName.charAt(0)}. ${lastName}`;
 }
 
+interface StudentConstructor {
+  new (firstName: string, lastName: string): StudentClassInterface;
+}
+
+interface StudentClassInterface {
+  workOnHomework(): string;
+  displayName(): string;
+}
+
+class StudentClass implements StudentClassInterface {
+  private firstName: string;
+
+  private lastName: string;
+
+  constructor(firstName: string, lastName: string) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+  }
+
+  workOnHomework(): string {
+    return 'Currently working';
+  }
+
+  displayName(): string {
+    return this.firstName;
+  }
+}
+
 const director1: Directors = {
   firstName: 'John',
   lastName: 'Doe',
@@ -29,3 +57,7 @@ const director1: Directors = {
 
 console.log(director1);
 console.log(printTeacher('John', 'Doe'));
+
+const studentClass: StudentClassInterface = new StudentClass('John', 'Doe');
+console.log(studentClass.workOnHomework());
+console.log(studentClass.displayName());
